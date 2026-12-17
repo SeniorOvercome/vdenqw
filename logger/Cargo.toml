@@ -1,0 +1,14 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "quince-logger"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+quince-core = { path = "../core" }

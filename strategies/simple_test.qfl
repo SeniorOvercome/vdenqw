@@ -1,0 +1,15 @@
+@using sma:10:50
+
+@persist tick_count : i64 = 0
+@persist hellofrom : i64 = 0
+
+on trade(t) {
+
+    tick_count = tick_count + 1
+    quince.log("", t.qty)
+}
+
+on eval() {
+    quince.log("Hello From Quince-flavored Lua", tick_count)
+
+}

@@ -1,0 +1,31 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# SPDX-FileCopyrightText: 2026 0xitsss
+#
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quince-Commercial
+
+version = 1
+
+[[annotations]]
+path = ["Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "**/Cargo.toml"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 0xitsss"
+SPDX-License-Identifier = "AGPL-3.0-only OR LicenseRef-Quince-Commercial"
+
+[[annotations]]
+path = [
+    ".gitignore",
+    ".github/**",
+    "book/book.toml",
+    "book/src/**/*.md",
+    "docs/**/*.md",
+    "strategies/**/*.qfl",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 0xitsss"
+SPDX-License-Identifier = "AGPL-3.0-only OR LicenseRef-Quince-Commercial"
+
+[[annotations]]
+path = ["LICENSES/AGPL-3.0-only.txt", "LICENSES/LicenseRef-Quince-Commercial.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 0xitsss"
+SPDX-License-Identifier = "LicenseRef-Quince-Commercial"

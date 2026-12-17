@@ -1,0 +1,45 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# Rust
+target/
+**/*.rs.bk
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+wallet.json
+quince-wallet.json
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+
+# Planning docs
+AGENTS.md
+QUINCE_BUGS.md
+QFL_BUGS.md
+bench_results.txt
+*.tmp
+*.bak
+
+# Internal plans/docs (not for public)
+qfl/docs/
+docs/*_DRAFT.md
+docs/*_REPORT.md
+docs/REDDIT_*.md
+docs/benchmarks/
+
+# Compiled QFR bytecode (build artifact)
+*.qfr
+
+# mdBook build output
+book/book/
+book/src/api/

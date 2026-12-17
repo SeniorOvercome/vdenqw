@@ -1,0 +1,49 @@
+[package]
+name = "quince"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+profiling = ["puffin", "puffin_http", "quince-engine/profiling"]
+
+[[bin]]
+name = "quince"
+path = "src/main.rs"
+
+[[bin]]
+name = "dump_qfl"
+path = "src/bin/dump_qfl.rs"
+
+[dependencies]
+quince-core = { path = "../core" }
+quince-exchange = { path = "../exchange" }
+quince-engine = { path = "../engine" }
+quince-risk = { path = "../risk" }
+quince-logger = { path = "../logger" }
+quince-indicators = { path = "../indicators" }
+quince-qfl = { path = "../qfl" }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+crossbeam-channel.workspace = true
+async-trait.workspace = true
+chrono.workspace = true
+hex = "0.4"
+k256.workspace = true
+rand.workspace = true
+rpassword.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha3.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+axum.workspace = true
+aes = "0.8"
+cbc = "0.1"
+cipher = "0.4"
+hmac = "0.12"
+pbkdf2 = "0.12"
+puffin = { workspace = true, optional = true }
+puffin_http = { workspace = true, optional = true }

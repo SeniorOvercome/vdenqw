@@ -1,0 +1,51 @@
+[workspace]
+members = [
+    "core",
+    "exchange",
+    "engine",
+    "risk",
+    "logger",
+    "quince",
+    "indicators",
+    "qfl",
+    "tools/docgen",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.7.9"
+edition = "2021"
+license = "AGPL-3.0-only"
+
+[workspace.dependencies]
+tokio = { version = "1", features = ["rt", "sync", "macros", "time", "net", "signal"] }
+futures-util = "0.3"
+tokio-tungstenite = { version = "0.24", features = ["native-tls"] }
+reqwest = { version = "0.12", features = ["rustls-tls", "json"], default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+async-trait = "0.1"
+puffin = "0.20"
+puffin_http = "0.17"
+simd-json = "0.14"
+crossbeam-channel = "0.5"
+k256 = "0.13"
+rand = "0.8"
+rpassword = "7"
+sha3 = "0.10"
+sha2 = "0.10"
+axum = "0.7"
+uuid = { version = "1", features = ["v4"] }
+
+# The runtime is latency-sensitive. Thin LTO keeps the release build practical
+# while allowing cross-crate optimization; a single codegen unit favors the
+# generated binary over build throughput. Keep unwinding enabled so production
+# failures can still be reported and handled by the launcher.
+[profile.release]
+lto = "thin"
+codegen-units = 1
+incremental = false
